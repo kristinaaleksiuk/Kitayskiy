@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Тренажёр ключей</title>
+<meta name="theme-color" content="#c8202c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Пиши Ключи">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Пиши Ключи</title>
 <style>
 :root{--bg:#fafaf8;--fg:#1c1c1c;--mut:#6b6b66;--card:#fff;--line:#dcdcd6;--acc:#d6322c;--ok:#1f8a4c;--ghost:#cfcfc8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -33,6 +41,7 @@ canvas{display:block;width:100%;aspect-ratio:1;background:var(--card);border:1px
 #msg{min-height:26px;margin:10px 0;font-weight:600;text-align:center}
 #msg.ok{color:var(--ok)}#msg.bad{color:var(--acc)}
 .row{display:flex;gap:8px}.row button{flex:1}
+html{overscroll-behavior:none}body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -453,6 +462,7 @@ cv.addEventListener("pointermove",e=>{if(!drawing)return;user.push(pt(e));draw()
 cv.addEventListener("pointerup",e=>{if(!drawing)return;drawing=false;user.push(pt(e));judge()});
 cv.addEventListener("pointercancel",()=>{drawing=false;user=null;draw()});
 
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 home();
 </script>
 </body>
